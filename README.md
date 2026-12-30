@@ -1,76 +1,63 @@
-# 🪐 AETHER | Global Chronometrics
-
-> **High-precision, cinematic world clock interface built with raw performance in mind.**
+<p align="center">
+  <img src="assets/banner.webp" alt="AETHER — Liquid Glass world clock" width="100%">
+</p>
 
 <div align="center">
 
-![Status](https://img.shields.io/badge/Status-Operational-success?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
-![Tech](https://img.shields.io/badge/Built%20With-Vanilla%20JS-yellow?style=for-the-badge)
+<img src="assets/logo.webp" width="150" alt="AETHER mascot">
 
-<br />
+# 🪐 AETHER
 
-## 🚀 [LAUNCH LIVE SYSTEM](https://aether.pulseflow.workers.dev/) 🚀
-*(Click to initialize Aether Interface)*
+### 🫧 *The Liquid Glass world clock* 🫧
+
+**197 cities · real sunrise & sunset · day/night Earth map · EN/FA · zero dependencies**
+
+[![Live](https://img.shields.io/badge/🚀_Live-GitHub_Pages-2ea44f?style=for-the-badge)](https://k-z89.github.io/AETHER/)
+[![Vanilla JS](https://img.shields.io/badge/Vanilla-JS-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)](#)
+[![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8?style=for-the-badge)](#)
+[![Cities](https://img.shields.io/badge/cities-197-ff69b4?style=for-the-badge)](#)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](LICENSE)
+
+### 🌍 **[Open AETHER live →](https://k-z89.github.io/AETHER/)**
 
 </div>
 
 ---
 
-## 📜 Overview
+## ✨ What's inside
 
-**AETHER** is not just a world clock; it is a temporal visualization engine designed to track time across 50+ global sectors with atomic precision. You can experience the live system directly at **[aether.pulseflow.workers.dev](https://aether.pulseflow.workers.dev/)**.
+| | Feature |
+|---|---|
+| 🫧 | **Liquid Glass UI** — frosted panels, specular highlights, animated color blobs, 6 themes (Midnight, Indigo, Petroleum, Aurora, Rose, Cream) |
+| 🌍 | **Day/night Earth map** — dot-matrix continents shaded by real sun elevation, glowing terminator, clickable cities |
+| ☀️ | **Real solar math** — sunrise, sunset, solar noon & day length per city (NOAA equations, 146 cities with exact coordinates) |
+| 🇮🇷 | **English / فارسی** — full RTL, Persian digits, Jalali (شمسی) dates |
+| ⏳ | **Time scrubber** — drag ±12h and watch every city (and the terminator) travel through time |
+| 🤝 | **Meeting planner** — up to 4 cities, 24h grid, best-overlap hour highlighted |
+| ⏱️ | **Tools** — stopwatch with laps, countdown timer, alarms |
+| ⭐ | **197 cities** — instant search (`Ctrl+K`), favorites, continent & day/night filters, sorting |
+| 📱 | **PWA** — installable, works offline after first load |
 
-Built entirely with **Vanilla JavaScript**, it rejects the bloat of modern frameworks in favor of raw speed, optimized DOM manipulation, and a stunning "Glassmorphism 2.0" aesthetic.
+## 🚀 Run it
 
----
+Just open the **[live site](https://k-z89.github.io/AETHER/)** — or locally:
 
-## ✨ Key Features
+```sh
+git clone https://github.com/K-z89/AETHER.git
+cd AETHER
+python3 -m http.server 8000   # then open http://localhost:8000
+```
 
-* **💎 Cinematic UI:** A deep, immersive interface featuring advanced glassmorphism, ambient lighting, and smooth motion design.
-* **⚡ Zero Dependencies:** No React, No Vue, No jQuery. Just 100% pure, native browser technologies.
-* **🌐 Atomic Precision:** Utilizes the `Intl.DateTimeFormat` API for accurate, timezone-aware time calculation (handling DST and offsets automatically).
-* **🔍 Instant Search:** Real-time filtering algorithm that scans cities, countries, and timezones instantly.
-* **📱 Fully Responsive:** Adaptive grid layout that flows perfectly from 4K monitors down to mobile devices.
-* **🎨 Dark Mode Native:** Designed from the ground up for low-light environments.
+No build step. No dependencies. Pure HTML/CSS/JS. ⚡
 
----
+## ⌨️ Shortcuts
 
-## 🛠️ Technology Stack
-
-This project is a demonstration of what is possible with **Standard Web Technologies** when pushed to the limit:
-
-* **HTML5:** Semantic markup structure.
-* **CSS3:** CSS Variables, Flexbox/Grid, Backdrop Filters, and Complex Animations.
-* **JavaScript (ES6+):** Classes, Arrow Functions, DOM Manipulation, Event Delegation.
-
----
-
-## 🚀 Quick Start
-
-You don't need `npm`, `yarn`, or a build server. This is web development in its purest form.
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/K-z89/AETHER.git
-    ```
-2.  **Navigate to the folder:**
-    ```bash
-    cd AETHER
-    ```
-3.  **Launch:**
-    Simply open `index.html` in any modern browser (Chrome, Firefox, Edge, Safari).
+`Ctrl+K` or `/` search · `T` cycle theme · `L` language · `Esc` close
 
 ---
 
-## 📂 Project Structure
+<div align="center">
 
-Clean, modular, and maintainable.
+Made with 🫧, ☕ and a lot of ❤️ — if AETHER made your day brighter, drop a ⭐!
 
-```text
-AETHER/
-│
-├── index.html      # The structural core & layout
-├── style.css       # Visual styling engine (Glassmorphism)
-├── script.js       # Logic core, Time calculation, DOM rendering
-└── README.md       # Documentation
+</div>

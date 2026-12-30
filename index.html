@@ -1,89 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="midnight">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AETHER | Global Chronometrics</title>
-    <meta name="description" content="Advanced global time tracking with analog telemetry.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AETHER — Liquid Glass World Clock</title>
+<meta name="description" content="AETHER: a Liquid Glass world clock with live day/night map, real sunrise & sunset, meeting planner, stopwatch, timer and alarms for 197 cities.">
+<meta name="theme-color" content="#070b1a">
+<meta property="og:title" content="AETHER — Liquid Glass World Clock">
+<meta property="og:description" content="197 cities, live solar terminator map, real sunrise/sunset, meeting planner and tools — in Liquid Glass.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="ambient-sphere sphere-1"></div>
-    <div class="ambient-sphere sphere-2"></div>
-    <div class="noise-layer"></div>
+<div class="blobs" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
+<div class="noise" aria-hidden="true"></div>
 
-    <div class="interface">
-        <header class="glass-panel header-bar">
-            <div class="brand">
-                <div class="brand-mark"></div>
-                <h1>AETHER<span class="highlight">SYNC</span></h1>
-            </div>
-            
-            <div class="controls-group">
-                <div class="search-module">
-                    <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <input type="text" id="globalSearch" placeholder="Locate sector... (Ctrl + K)" autocomplete="off">
-                </div>
-                <button id="formatToggle" class="toggle-btn">24H</button>
-            </div>
-        </header>
+<header class="topbar glass">
+  <div class="brand"><span class="brand-orb" aria-hidden="true"></span>
+    <div class="brand-text"><h1>AETHER</h1><small data-i18n="tagline">Liquid Glass World Clock</small></div>
+  </div>
+  <div class="searchbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search city or country…  (Ctrl+K)">
+    <kbd>⌘K</kbd>
+  </div>
+  <nav class="top-actions">
+    <button id="fmtBtn" class="pill-btn" title="12H / 24H">24H</button>
+    <button id="langBtn" class="pill-btn" title="Language (L)">FA</button>
+    <div class="theme-swatches" id="themeSwatches" role="group" aria-label="Theme"></div>
+    <button id="toolsBtn" class="pill-btn accent" data-i18n="tools">⏱ Tools</button>
+  </nav>
+</header>
 
-        <main id="matrix" class="grid-matrix"></main>
-
-        <footer class="glass-panel footer-bar">
-            <div class="status-indicator">
-                <span class="pulse-dot"></span> System Operational
-            </div>
-            <p>Built with ❤️ & ☕ </p>
-        </footer>
+<main class="layout">
+  <section class="hero glass" aria-label="Local time">
+    <div class="hero-main">
+      <p class="greeting" id="greeting">—</p>
+      <div class="hero-clock" id="heroClock">--:--<span class="hero-sec">:--</span></div>
+      <p class="hero-date" id="heroDate">—</p>
+      <p class="hero-jalali" id="heroJalali"></p>
+      <div class="hero-meta">
+        <span class="chip" id="heroZone">—</span>
+        <span class="chip" id="heroOffset">UTC</span>
+        <span class="chip warn hidden" id="scrubBadge"></span>
+      </div>
+      <div class="day-progress" title="Day progress"><div class="day-progress-fill" id="dayProgress"></div><span id="dayProgressLabel"></span></div>
     </div>
+    <div class="hero-analog" aria-hidden="true">
+      <div class="analog" id="heroAnalog">
+        <i class="tick" style="--r:0deg"></i><i class="tick" style="--r:30deg"></i><i class="tick" style="--r:60deg"></i><i class="tick" style="--r:90deg"></i><i class="tick" style="--r:120deg"></i><i class="tick" style="--r:150deg"></i><i class="tick" style="--r:180deg"></i><i class="tick" style="--r:210deg"></i><i class="tick" style="--r:240deg"></i><i class="tick" style="--r:270deg"></i><i class="tick" style="--r:300deg"></i><i class="tick" style="--r:330deg"></i>
+        <div class="hand hour"></div><div class="hand minute"></div><div class="hand second"></div><div class="pin"></div>
+      </div>
+    </div>
+  </section>
 
-    <div id="detailModal" class="modal-overlay">
-        <div class="modal-glass">
-            <button class="close-modal">&times;</button>
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="modal-flag"></div>
-                    <div>
-                        <h2 class="modal-city"></h2>
-                        <p class="modal-country"></p>
-                    </div>
-                </div>
-                
-                <div class="analog-wrapper">
-                    <div class="cyber-clock">
-                        <div class="hand hour-hand"></div>
-                        <div class="hand min-hand"></div>
-                        <div class="hand sec-hand"></div>
-                        <div class="center-dot"></div>
-                        <div class="clock-markers"></div>
-                    </div>
-                </div>
+  <section class="map-card glass" aria-label="Day and night world map">
+    <div class="section-head">
+      <h2 data-i18n="mapTitle">🌍 Day &amp; Night</h2>
+      <span class="muted" id="mapCaption"></span>
+    </div>
+    <div class="map-wrap"><canvas id="worldMap"></canvas><div class="map-tip hidden" id="mapTip"></div></div>
+    <div class="scrubber">
+      <button id="scrubMinus" class="mini-btn" aria-label="-1h">−1h</button>
+      <input type="range" id="scrubRange" min="-720" max="720" step="15" value="0" aria-label="Time scrubber">
+      <button id="scrubPlus" class="mini-btn" aria-label="+1h">+1h</button>
+      <span class="scrub-label" id="scrubLabel"></span>
+      <button id="scrubReset" class="mini-btn accent" data-i18n="now">Now</button>
+    </div>
+  </section>
 
-                <div class="modal-stats">
-                    <div class="stat-box">
-                        <span class="label">Sunrise</span>
-                        <span class="value sun-rise">--:--</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="label">Local Time</span>
-                        <span class="value digital-time">--:--</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="label">Sunset</span>
-                        <span class="value sun-set">--:--</span>
-                    </div>
-                </div>
-            </div>
+  <section class="planner glass" aria-label="Meeting planner">
+    <div class="section-head">
+      <h2 data-i18n="plannerTitle">🤝 Meeting Planner</h2>
+      <span class="muted" data-i18n="plannerHint">Pick up to 4 cities — click a column to preview that hour</span>
+    </div>
+    <div class="planner-add">
+      <select id="plannerSelect" aria-label="Add city"></select>
+      <button id="plannerAdd" class="mini-btn accent" data-i18n="add">Add</button>
+      <button id="plannerFavs" class="mini-btn" data-i18n="useFavs">★ Favorites</button>
+      <span class="muted" id="plannerBest"></span>
+    </div>
+    <div class="planner-scroll"><div id="plannerGrid" class="planner-grid"></div></div>
+    <div class="legend">
+      <span><i class="sw work"></i><span data-i18n="work">Work 9–17</span></span>
+      <span><i class="sw awake"></i><span data-i18n="awake">Awake 7–22</span></span>
+      <span><i class="sw night"></i><span data-i18n="night">Night</span></span>
+    </div>
+  </section>
+
+  <section class="cities" aria-label="Cities">
+    <div class="cities-head glass">
+      <div class="chips" id="filterChips"></div>
+      <label class="sort-wrap"><span data-i18n="sort">Sort</span>
+        <select id="sortSelect">
+          <option value="fav" data-i18n="sortFav">Favorites first</option>
+          <option value="name" data-i18n="sortName">Name</option>
+          <option value="offset" data-i18n="sortOffset">UTC offset</option>
+          <option value="time" data-i18n="sortTime">Local time</option>
+        </select>
+      </label>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="emptyState" class="empty hidden" data-i18n="empty">No city found 🌌</p>
+  </section>
+
+  <footer class="footer glass">
+    <span><i class="pulse"></i><span data-i18n="live">Live</span> · <span id="cityCount"></span></span>
+    <span data-i18n="footerNote">Real solar math · Zero dependencies · Made with ❤️ &amp; ☕</span>
+  </footer>
+</main>
+
+<nav class="bottom-nav glass" aria-label="Quick actions">
+  <button data-nav="top">🕐<span data-i18n="navClock">Clock</span></button>
+  <button data-nav="map">🌍<span data-i18n="navMap">Map</span></button>
+  <button data-nav="planner">🤝<span data-i18n="navPlan">Plan</span></button>
+  <button data-nav="cities">🏙️<span data-i18n="navCities">Cities</span></button>
+  <button data-nav="tools">⏱️<span data-i18n="toolsShort">Tools</span></button>
+</nav>
+
+<div class="overlay hidden" id="cityOverlay" role="dialog" aria-modal="true">
+  <div class="sheet glass modal-sheet">
+    <button class="close-btn" data-close aria-label="Close">✕</button>
+    <div class="modal-head">
+      <span class="modal-flag" id="mFlag">🌐</span>
+      <div><h2 id="mCity">—</h2><p id="mCountry" class="muted">—</p></div>
+      <button id="mFav" class="icon-btn" title="Favorite">★</button>
+    </div>
+    <div class="modal-body">
+      <div class="analog big" id="modalAnalog" aria-hidden="true">
+        <i class="tick" style="--r:0deg"></i><i class="tick" style="--r:30deg"></i><i class="tick" style="--r:60deg"></i><i class="tick" style="--r:90deg"></i><i class="tick" style="--r:120deg"></i><i class="tick" style="--r:150deg"></i><i class="tick" style="--r:180deg"></i><i class="tick" style="--r:210deg"></i><i class="tick" style="--r:240deg"></i><i class="tick" style="--r:270deg"></i><i class="tick" style="--r:300deg"></i><i class="tick" style="--r:330deg"></i>
+        <div class="hand hour"></div><div class="hand minute"></div><div class="hand second"></div><div class="pin"></div>
+      </div>
+      <div class="modal-info">
+        <div class="modal-time" id="mTime">--:--:--</div>
+        <p id="mDate" class="muted"></p>
+        <p id="mJalali" class="muted"></p>
+        <div class="stat-grid">
+          <div class="stat"><span data-i18n="sunrise">🌅 Sunrise</span><b id="mSunrise">—</b></div>
+          <div class="stat"><span data-i18n="sunset">🌇 Sunset</span><b id="mSunset">—</b></div>
+          <div class="stat"><span data-i18n="solarNoon">☀️ Solar noon</span><b id="mNoon">—</b></div>
+          <div class="stat"><span data-i18n="dayLength">🕰️ Day length</span><b id="mDayLen">—</b></div>
+          <div class="stat"><span data-i18n="offset">UTC offset</span><b id="mOffset">—</b></div>
+          <div class="stat"><span data-i18n="diff">vs you</span><b id="mDiff">—</b></div>
         </div>
+        <p class="muted small" id="mDst"></p>
+        <p class="muted small" id="mCoords"></p>
+        <div class="modal-actions">
+          <button id="mCopy" class="mini-btn" data-i18n="copyTime">📋 Copy time</button>
+          <button id="mShare" class="mini-btn" data-i18n="share">🔗 Share</button>
+          <button id="mPlan" class="mini-btn accent" data-i18n="addPlanner">🤝 Add to planner</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="toolsOverlay" role="dialog" aria-modal="true">
+  <div class="sheet glass tools-sheet">
+    <button class="close-btn" data-close aria-label="Close">✕</button>
+    <h2 data-i18n="toolsTitle">⏱ Tools</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="stopwatch" data-i18n="stopwatch">Stopwatch</button>
+      <button class="tab" data-tab="timer" data-i18n="timer">Timer</button>
+      <button class="tab" data-tab="alarm" data-i18n="alarm">Alarm</button>
     </div>
 
-    <script src="script.js"></script>
+    <div class="tab-panel active" id="panel-stopwatch">
+      <div class="big-time" id="swDisplay">00:00.00</div>
+      <div class="row-btns">
+        <button id="swStart" class="pill-btn accent" data-i18n="start">Start</button>
+        <button id="swLap" class="pill-btn" data-i18n="lap">Lap</button>
+        <button id="swReset" class="pill-btn" data-i18n="reset">Reset</button>
+      </div>
+      <ol class="laps" id="swLaps"></ol>
+    </div>
+
+    <div class="tab-panel" id="panel-timer">
+      <div class="big-time" id="tmDisplay">05:00</div>
+      <div class="preset-row" id="tmPresets"></div>
+      <div class="row-btns">
+        <input type="number" id="tmMinutes" min="0" max="999" value="5" aria-label="Minutes"><span data-i18n="minutes">min</span>
+        <input type="number" id="tmSeconds" min="0" max="59" value="0" aria-label="Seconds"><span data-i18n="seconds">sec</span>
+      </div>
+      <div class="row-btns">
+        <button id="tmStart" class="pill-btn accent" data-i18n="start">Start</button>
+        <button id="tmPause" class="pill-btn" data-i18n="pause">Pause</button>
+        <button id="tmReset" class="pill-btn" data-i18n="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-alarm">
+      <div class="row-btns">
+        <input type="time" id="alTime" value="07:30">
+        <input type="text" id="alLabel" data-i18n-ph="alarmLabelPh" placeholder="Label (e.g. Wake up)">
+        <button id="alAdd" class="pill-btn accent" data-i18n="addAlarm">Add alarm</button>
+      </div>
+      <ul class="alarms" id="alList"></ul>
+      <p class="muted small" data-i18n="alarmNote">Alarms ring while this page is open.</p>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
 </body>
 </html>
